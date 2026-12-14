@@ -46,8 +46,14 @@ struct ChartsTabView: View {
                             }
                             StatCard(title: "Top Mood", color: .purple) {
                                 if let topMood {
-                                    Label(topMood.label, systemImage: topMood.mapIcon)
-                                        .labelStyle(.titleAndIcon)
+                                    HStack(spacing: 4) {
+                                        Image(systemName: topMood.mapIcon)
+                                            .font(.title3)
+                                        Text(topMood.label)
+                                            .font(.title3)
+                                            .minimumScaleFactor(0.5)
+                                    }
+                                    .accessibilityElement(children: .combine)
                                 } else {
                                     Text("None")
                                 }
@@ -142,6 +148,7 @@ struct ChartsTabView: View {
                     AxisValueLabel()
                 }
             }
+            .chartXScale(range: .plotDimension(padding: 16))
             .frame(height: chartHeight)
         }
     }
@@ -157,7 +164,7 @@ struct ChartsTabView: View {
                         y: .value("Mood", entry.mood.numericValue)
                     )
                     .foregroundStyle(.orange)
-                    .interpolationMethod(.catmullRom)
+                    .interpolationMethod(.monotone)
                     .symbol(.circle)
                     .accessibilityLabel("\(entry.title), \(entry.timestamp.formatted(date: .abbreviated, time: .omitted))")
                     .accessibilityValue(entry.mood.label)
@@ -167,10 +174,11 @@ struct ChartsTabView: View {
                         y: .value("Mood", entry.mood.numericValue)
                     )
                     .foregroundStyle(.orange.opacity(0.15))
-                    .interpolationMethod(.catmullRom)
+                    .interpolationMethod(.monotone)
                 }
             }
             .chartYScale(domain: 0...5)
+            .chartXScale(range: .plotDimension(padding: 16))
             .chartXAxis {
                 AxisMarks(values: .automatic) { _ in
                     AxisGridLine()

@@ -20,6 +20,21 @@ struct MapTabView: View {
 
     @State private var cameraPosition: MapCameraPosition = .automatic
     @State private var selectedMapStyle: MapStyleOption = .standard
+    @State private var hasFramedEntries = false
+
+    /// A camera that shows every entry. `.automatic` does not fit entries spread around the
+    /// world (San Francisco to Kyoto), so the region is computed from the entries.
+    private var allEntriesPosition: MapCameraPosition {
+        guard !mappedEntries.isEmpty else { return .automatic }
+        var rect = MKMapRect.null
+        for entry in mappedEntries {
+            let point = MKMapPoint(entry.coordinate)
+            rect = rect.union(MKMapRect(x: point.x, y: point.y, width: 0, height: 0))
+        }
+        let padX = max(rect.size.width * 0.15, 40_000)
+        let padY = max(rect.size.height * 0.3, 40_000)
+        return .rect(rect.insetBy(dx: -padX, dy: -padY))
+    }
 
     var body: some View {
         NavigationStack {
@@ -85,6 +100,30 @@ struct MapTabView: View {
             }
             .navigationTitle("Map")
             .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .topBarTrailing) {
+                    Button {
+                        withAnimation {
+                            cameraPosition = allEntriesPosition
+                        }
+                    } label: {
+                        Image(systemName: "globe")
+                    }
+                    .accessibilityLabel("Show All Entries")
+                    .accessibilityHint("Zooms the map out to show every journal entry.")
+                }
+            }
+            .onAppear {
+                if !hasFramedEntries {
+                    hasFramedEntries = true
+                    cameraPosition = allEntriesPosition
+                }
+            }
+            .onChange(of: mappedEntries.count) { _, _ in
+                withAnimation {
+                    cameraPosition = allEntriesPosition
+                }
+            }
         }
     }
 }

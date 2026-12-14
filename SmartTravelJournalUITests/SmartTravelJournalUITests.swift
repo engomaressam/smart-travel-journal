@@ -177,10 +177,12 @@ final class SmartTravelJournalUITests: XCTestCase {
         settle()
         snap("19-trip-entry-search")
         entrySearch.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4))
-        let rainy = row(app, containing: "Rainy last morning")
-        XCTAssertTrue(rainy.waitForExistence(timeout: 5))
+        // The last entry sits below the keyboard; rows off screen are not in the
+        // accessibility tree until they are scrolled into view.
         endSearch(app)
+        let rainy = row(app, containing: "Rainy last morning")
         scrollUntilHittable(app, rainy)
+        XCTAssertTrue(rainy.waitForExistence(timeout: 5))
         rainy.swipeLeft()
         app.buttons["Delete"].tap()
         XCTAssertTrue(waitForDisappearance(row(app, containing: "Rainy last morning")))
