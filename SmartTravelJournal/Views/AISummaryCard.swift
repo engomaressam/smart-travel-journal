@@ -2,7 +2,8 @@ import SwiftUI
 import SwiftData
 import FoundationModels
 
-/// The AI trip summary: gradient header, then loading, error with Retry, the summary, or a fallback.
+/// The trip summary card: gradient header, then loading, the AI summary, or the summary built
+/// from the entries (with a note on why, and Retry when the model failed).
 struct AISummaryCard: View {
 
     let viewModel: TripSummaryViewModel
@@ -15,13 +16,19 @@ struct AISummaryCard: View {
 
             // Gradient header
             HStack {
-                Image(systemName: "sparkles")
+                Image(systemName: isFallback ? "text.alignleft" : "sparkles")
                     .foregroundStyle(.white)
                     .accessibilityHidden(true)
-                Text("AI TRIP SUMMARY")
-                    .font(.caption)
-                    .fontWeight(.semibold)
-                    .foregroundStyle(.white)
+                Group {
+                    if isFallback {
+                        Text("TRIP SUMMARY")
+                    } else {
+                        Text("AI TRIP SUMMARY")
+                    }
+                }
+                .font(.caption)
+                .fontWeight(.semibold)
+                .foregroundStyle(.white)
                 Spacer()
             }
             .padding(.horizontal, 12)
@@ -47,23 +54,6 @@ struct AISummaryCard: View {
                     .padding(.vertical, 8)
                     .transition(.opacity)
 
-                } else if let error = viewModel.errorMessage {
-                    VStack(alignment: .leading, spacing: 8) {
-                        Text(error)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                        Button("Retry") {
-                            Task {
-                                await viewModel.retry(for: trip, context: modelContext)
-                            }
-                        }
-                        .font(.caption)
-                        .buttonStyle(.borderedProminent)
-                        .accessibilityHint("Tries to generate the trip summary again.")
-                    }
-                    .padding(.vertical, 8)
-                    .transition(.move(edge: .top).combined(with: .opacity))
-
                 } else if let summary = viewModel.summary {
                     Text(summary.summary)
                         .font(.subheadline)
@@ -87,6 +77,24 @@ struct AISummaryCard: View {
                             .font(.caption2)
                             .foregroundStyle(.secondary)
                             .frame(maxWidth: .infinity, alignment: .trailing)
+                    } else if let note = viewModel.fallbackNote {
+                        HStack(alignment: .firstTextBaseline, spacing: 8) {
+                            Text(note)
+                                .font(.caption2)
+                                .foregroundStyle(.secondary)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                            if viewModel.canRetry {
+                                Button("Retry") {
+                                    Task {
+                                        await viewModel.retry(for: trip, context: modelContext)
+                                    }
+                                }
+                                .font(.caption.weight(.semibold))
+                                .buttonStyle(.borderless)
+                                .accessibilityHint("Asks the on-device model for the trip summary again.")
+                            }
+                        }
+                        .transition(.opacity)
                     }
 
                 } else {
@@ -106,6 +114,11 @@ struct AISummaryCard: View {
                 .stroke(Color.blue.opacity(0.2), lineWidth: 1)
         )
         .accessibilityElement(children: .contain)
-        .accessibilityLabel("AI trip summary")
+        .accessibilityLabel(isFallback ? "Trip summary" : "AI trip summary")
+    }
+
+    /// True when the summary was built from the entries, not by the model.
+    private var isFallback: Bool {
+        viewModel.fallbackNote != nil
     }
 }

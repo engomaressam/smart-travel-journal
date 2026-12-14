@@ -221,6 +221,116 @@ struct ViewModelTests {
     }
 }
 
+@Suite("Trip length, moods, sharing and summaries")
+@MainActor
+struct TripExtrasTests {
+
+    /// The sample trips in an in-memory store: Nile Journey (Feb 10 to 17, 2026, four entries,
+    /// two of them Happy) and Lisbon by the Sea (May 2 to 7, four entries, four different moods) first.
+    private func sampleTrips() throws -> (ModelContainer, [Trip]) {
+        let (container, context) = try makeStore()
+        let trips = SampleData.makeTrips()
+        for trip in trips {
+            context.insert(trip)
+        }
+        try context.save()
+        return (container, trips)
+    }
+
+    @Test("Trip length counts the first and the last day")
+    func dayCount() throws {
+        let start = SampleData.date(year: 2026, month: 2, day: 10, hour: 9)
+        #expect(Trip(title: "T", startDate: start, endDate: start).dayCount == 1)
+        #expect(Trip(title: "T", startDate: start, endDate: start).dayCountText == "1 day")
+        let end = SampleData.date(year: 2026, month: 2, day: 17, hour: 8)
+        #expect(Trip(title: "T", startDate: start, endDate: end).dayCount == 8)
+        // February 2026 has 28 days: the 10th to March 1st is 20 days.
+        #expect(Trip(title: "T", startDate: start, endDate: SampleData.date(year: 2026, month: 3, day: 1)).dayCount == 20)
+
+        let (container, trips) = try sampleTrips()
+        _ = container
+        #expect(trips[0].dayCountText == "8 days")
+        #expect(trips[1].dayCountText == "6 days")
+    }
+
+    @Test("Mood counts lead with the most common mood; a tie has no leading mood")
+    func moodCounts() throws {
+        let (container, trips) = try sampleTrips()
+        _ = container
+        let nile = trips[0]
+        let lisbon = trips[1]
+        #expect(nile.moodCounts.first == MoodCount(mood: .happy, count: 2))
+        #expect(nile.moodCounts.map(\.count).reduce(0, +) == 4)
+        #expect(nile.dominantMood == .happy)
+        // Four moods, one entry each, in the order of Mood.allCases.
+        #expect(lisbon.moodCounts.map(\.mood) == [.happy, .calm, .excited, .sad])
+        #expect(lisbon.dominantMood == nil)
+        #expect(Trip(title: "Empty", startDate: .now, endDate: .now).moodCounts.isEmpty)
+    }
+
+    @Test("Entry filter combines the search text and the mood")
+    func moodFilter() {
+        let viewModel = JournalEntryViewModel()
+        let entries = [
+            JournalEntry(title: "Fado in Alfama", body: "Music", mood: .happy, latitude: 1, longitude: 1),
+            JournalEntry(title: "Beach day", body: "Sand and fado on the radio", mood: .calm, latitude: 1, longitude: 1),
+            JournalEntry(title: "Train", body: "Long day", mood: .tired, latitude: 1, longitude: 1)
+        ]
+        #expect(viewModel.filteredEntries(entries, searchText: "", mood: .happy).map(\.title) == ["Fado in Alfama"])
+        #expect(viewModel.filteredEntries(entries, searchText: "fado", mood: .calm).map(\.title) == ["Beach day"])
+        #expect(viewModel.filteredEntries(entries, searchText: "fado", mood: .tired).isEmpty)
+        #expect(viewModel.filteredEntries(entries, searchText: " ", mood: nil).count == 3)
+    }
+
+    @Test("The shared text lists the trip, its summary and every entry in date order")
+    func journalText() throws {
+        let (container, trips) = try sampleTrips()
+        _ = container
+        let nile = trips[0]
+        nile.aiSummary = "A week on the Nile."
+        let text = nile.journalText
+        let lines = text.components(separatedBy: "\n")
+        #expect(lines.first == "Nile Journey: Cairo to Luxor")
+        #expect(lines[1].hasSuffix("8 days · 4 entries"))
+        #expect(text.contains("A week on the Nile."))
+        #expect(text.contains("Location: 29.9792, 31.1342"))
+        #expect(text.contains("Excited"))
+
+        // Entries added out of order still come out oldest first.
+        let trip = Trip(title: "Two days", startDate: .now, endDate: .now)
+        trip.entries.append(JournalEntry(title: "Second", body: "", mood: .calm, latitude: 0, longitude: 0, timestamp: .now))
+        trip.entries.append(JournalEntry(title: "First", body: "", mood: .calm, latitude: 0, longitude: 0, timestamp: .now.addingTimeInterval(-86_400)))
+        let shared = trip.journalText
+        let first = try #require(shared.range(of: "First"))
+        let second = try #require(shared.range(of: "Second"))
+        #expect(first.lowerBound < second.lowerBound)
+        #expect(!shared.contains("Location:"))
+    }
+
+    @Test("Without the on-device model, the summary is built from the entries")
+    func digest() throws {
+        let (container, trips) = try sampleTrips()
+        _ = container
+
+        let nile = TripDigest.summary(for: trips[0])
+        #expect(nile.summary == "4 entries over 8 days, mostly happy. It runs from The Giza pyramids to Felucca at sunset.")
+        #expect(nile.highlights == ["The Giza pyramids", "Egyptian Museum", "Karnak temple"])
+
+        let lisbon = TripDigest.summary(for: trips[1])
+        #expect(lisbon.summary.hasPrefix("4 entries over 6 days, with a mix of moods."))
+        #expect(lisbon.highlights.first == "Belem tower and pastries")
+
+        let single = Trip(title: "One", startDate: .now, endDate: .now)
+        single.entries.append(JournalEntry(title: "Golden Gate at sunset", body: "", mood: .excited, latitude: 1, longitude: 1))
+        let one = TripDigest.summary(for: single)
+        #expect(one.summary == "1 entry over 1 day, mostly excited. It starts with Golden Gate at sunset.")
+        #expect(one.highlights.isEmpty)
+
+        let empty = TripDigest.summary(for: Trip(title: "Empty", startDate: .now, endDate: .now))
+        #expect(empty.summary == "Add journal entries to generate an AI trip summary.")
+    }
+}
+
 @Suite("Weather networking")
 @MainActor
 struct WeatherTests {

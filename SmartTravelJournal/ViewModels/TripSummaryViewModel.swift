@@ -2,14 +2,20 @@ import Foundation
 import SwiftData
 import FoundationModels
 
-/// State of the AI trip summary card: generating, error, result, and the SwiftData cache.
+/// State of the trip summary card: generating, the result, the SwiftData cache, and the
+/// summary built from the entries (TripDigest) when the on-device model cannot run.
 @Observable
 final class TripSummaryViewModel {
 
     var summary: TripSummary? = nil
     var isGenerating: Bool = false
-    var errorMessage: String? = nil
     var wasGeneratedByAI: Bool = false
+
+    /// Set when `summary` was built from the entries instead of by the model; says why.
+    var fallbackNote: String? = nil
+
+    /// True when the model was available but failed, so trying again may work.
+    var canRetry: Bool = false
 
     private let service = TripSummaryService()
 
@@ -23,7 +29,7 @@ final class TripSummaryViewModel {
                 .filter { !$0.isEmpty } ?? []
             summary = TripSummary(summary: cachedSummary, highlights: highlights)
             wasGeneratedByAI = true
-            errorMessage = nil
+            clearFallback()
             return
         }
 
@@ -34,23 +40,22 @@ final class TripSummaryViewModel {
                 highlights: []
             )
             wasGeneratedByAI = false
-            errorMessage = nil
+            clearFallback()
             return
         }
 
-        // Apple Intelligence not available on this device: fallback message.
+        // Apple Intelligence not available on this device: summarize the entries without it.
         if case .unavailable = SystemLanguageModel.default.availability {
-            summary = TripSummary(
-                summary: "AI features require Apple Intelligence.",
-                highlights: []
+            showDigest(
+                for: trip,
+                note: String(localized: "Apple Intelligence is not available, so this summary is built from your entries."),
+                canRetry: false
             )
-            wasGeneratedByAI = false
-            errorMessage = nil
             return
         }
 
         isGenerating = true
-        errorMessage = nil
+        clearFallback()
 
         do {
             let result = try await service.generateSummary(for: trip)
@@ -60,8 +65,11 @@ final class TripSummaryViewModel {
             trip.aiHighlightsCSV = result.highlights.joined(separator: ",")
             try? context.save()
         } catch {
-            summary = nil
-            errorMessage = "Unable to generate summary. Please try again."
+            showDigest(
+                for: trip,
+                note: String(localized: "The on-device model could not finish, so this summary is built from your entries."),
+                canRetry: true
+            )
         }
 
         isGenerating = false
@@ -72,5 +80,17 @@ final class TripSummaryViewModel {
         trip.aiSummary = nil
         trip.aiHighlightsCSV = nil
         await generate(for: trip, context: context)
+    }
+
+    private func showDigest(for trip: Trip, note: String, canRetry: Bool) {
+        summary = TripDigest.summary(for: trip)
+        wasGeneratedByAI = false
+        fallbackNote = note
+        self.canRetry = canRetry
+    }
+
+    private func clearFallback() {
+        fallbackNote = nil
+        canRetry = false
     }
 }

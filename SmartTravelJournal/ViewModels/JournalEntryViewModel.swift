@@ -95,12 +95,13 @@ final class JournalEntryViewModel {
 
     // Search
 
-    /// Entries whose title or body contains the search text.
-    func filteredEntries(_ entries: [JournalEntry], searchText: String) -> [JournalEntry] {
+    /// Entries whose title or body contains the search text and, when `mood` is set, that have that mood.
+    func filteredEntries(_ entries: [JournalEntry], searchText: String, mood: Mood? = nil) -> [JournalEntry] {
         let query = searchText.trimmingCharacters(in: .whitespaces)
-        if query.isEmpty { return entries }
-        return entries.filter {
-            $0.title.localizedStandardContains(query) || $0.body.localizedStandardContains(query)
+        return entries.filter { entry in
+            if let mood, entry.mood != mood { return false }
+            if query.isEmpty { return true }
+            return entry.title.localizedStandardContains(query) || entry.body.localizedStandardContains(query)
         }
     }
 

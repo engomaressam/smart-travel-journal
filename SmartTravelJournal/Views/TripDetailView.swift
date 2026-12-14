@@ -1,7 +1,8 @@
 import SwiftUI
 import SwiftData
 
-/// A trip: cover, dates, the AI summary, and its searchable journal entries.
+/// A trip: cover, dates and length, the summary, and its journal entries, which can be searched,
+/// filtered by mood, and shared as text.
 struct TripDetailView: View {
 
     @Environment(JournalEntryViewModel.self) private var entryViewModel
@@ -14,16 +15,30 @@ struct TripDetailView: View {
     @State private var showEditTrip = false
     @State private var appeared = false
     @State private var entrySearchText = ""
+    @State private var moodFilter: Mood? = nil
     @State private var summaryViewModel = TripSummaryViewModel()
 
     @ScaledMetric private var coverHeight: CGFloat = 200
 
     private var sortedEntries: [JournalEntry] {
-        trip.entries.sorted { $0.timestamp < $1.timestamp }
+        trip.entriesByDate
     }
 
     private var visibleEntries: [JournalEntry] {
-        entryViewModel.filteredEntries(sortedEntries, searchText: entrySearchText)
+        entryViewModel.filteredEntries(sortedEntries, searchText: entrySearchText, mood: moodFilter)
+    }
+
+    /// What the entries section says when the search or the mood filter leaves nothing.
+    private var noMatchText: Text {
+        let query = entrySearchText.trimmingCharacters(in: .whitespaces)
+        switch (moodFilter, query.isEmpty) {
+        case (let mood?, true):
+            return Text("No \(mood.label) entries in this trip.")
+        case (let mood?, false):
+            return Text("No \(mood.label) entries match \"\(query)\".")
+        case (nil, _):
+            return Text("No entries match \"\(entrySearchText)\".")
+        }
     }
 
     var body: some View {
@@ -42,6 +57,7 @@ struct TripDetailView: View {
 
             Section("Trip Info") {
                 LabeledContent("Dates", value: trip.dateRangeText)
+                LabeledContent("Length", value: trip.dayCountText)
                 LabeledContent("Entries", value: "\(trip.entries.count)")
                     .contentTransition(.numericText())
             }
@@ -51,12 +67,12 @@ struct TripDetailView: View {
                     .listRowInsets(EdgeInsets())
             }
 
-            Section("JOURNAL ENTRIES") {
+            Section {
                 if sortedEntries.isEmpty {
                     Text("No entries yet. Tap + Add Entry to create one.")
                         .foregroundStyle(.secondary)
                 } else if visibleEntries.isEmpty {
-                    Text("No entries match \"\(entrySearchText)\".")
+                    noMatchText
                         .foregroundStyle(.secondary)
                 } else {
                     ForEach(Array(visibleEntries.enumerated()), id: \.element.id) { index, entry in
@@ -81,6 +97,12 @@ struct TripDetailView: View {
                             }
                         }
                     }
+                }
+            } header: {
+                if let moodFilter {
+                    Text("JOURNAL ENTRIES · \(moodFilter.label.uppercased())")
+                } else {
+                    Text("JOURNAL ENTRIES")
                 }
             }
 
@@ -109,6 +131,14 @@ struct TripDetailView: View {
             prompt: "Search entries"
         )
         .toolbar {
+            ToolbarItemGroup(placement: .topBarTrailing) {
+                moodFilterMenu
+
+                ShareLink(item: trip.journalText, subject: Text(trip.title)) {
+                    Label("Share Trip", systemImage: "square.and.arrow.up")
+                }
+                .accessibilityHint("Shares the trip and its entries as text.")
+            }
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Edit") {
                     showEditTrip = true
@@ -126,6 +156,12 @@ struct TripDetailView: View {
         .task(id: trip.entries.count) {
             await summaryViewModel.generate(for: trip, context: modelContext)
         }
+        .onChange(of: trip.entries.count) {
+            // The chosen mood may have no entries left after a delete.
+            if let moodFilter, !trip.entries.contains(where: { $0.mood == moodFilter }) {
+                self.moodFilter = nil
+            }
+        }
         .onAppear {
             appeared = false
             Task {
@@ -135,5 +171,30 @@ struct TripDetailView: View {
                 }
             }
         }
+    }
+
+    // MARK: - Mood filter
+
+    /// Shows only the entries with one mood. Lists the moods the trip has, with their counts.
+    private var moodFilterMenu: some View {
+        Menu {
+            Picker("Mood", selection: $moodFilter.animation()) {
+                Text("All Moods").tag(Mood?.none)
+                ForEach(trip.moodCounts) { item in
+                    Label("\(item.mood.label) (\(item.count))", systemImage: item.mood.mapIcon)
+                        .tag(Mood?.some(item.mood))
+                }
+            }
+        } label: {
+            Label(
+                "Filter by Mood",
+                systemImage: moodFilter == nil
+                    ? "line.3.horizontal.decrease.circle"
+                    : "line.3.horizontal.decrease.circle.fill"
+            )
+        }
+        .disabled(trip.entries.isEmpty)
+        .accessibilityValue(moodFilter?.label ?? String(localized: "All Moods"))
+        .accessibilityHint("Shows only the entries with one mood.")
     }
 }

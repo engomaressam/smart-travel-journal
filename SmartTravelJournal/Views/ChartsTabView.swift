@@ -116,7 +116,7 @@ struct ChartsTabView: View {
     // MARK: - Entries over time (LineMark + AreaMark)
 
     private var entriesOverTimeChart: some View {
-        ChartCard(title: "Entries over Time", subtitle: "LineMark · Running total of entries") {
+        ChartCard(title: "Entries over Time", subtitle: "LineMark · Running total of entries, one step per entry") {
             Chart {
                 ForEach(Array(sortedEntries.enumerated()), id: \.element.id) { index, entry in
                     LineMark(
@@ -124,7 +124,7 @@ struct ChartsTabView: View {
                         y: .value("Entry", index + 1)
                     )
                     .foregroundStyle(.blue)
-                    .interpolationMethod(.catmullRom)
+                    .interpolationMethod(.stepEnd)
                     .accessibilityLabel(entry.timestamp.formatted(date: .abbreviated, time: .omitted))
                     .accessibilityValue("\(index + 1) entries so far")
 
@@ -133,13 +133,16 @@ struct ChartsTabView: View {
                         y: .value("Entry", index + 1)
                     )
                     .foregroundStyle(.blue.opacity(0.15))
-                    .interpolationMethod(.catmullRom)
+                    .interpolationMethod(.stepEnd)
                 }
             }
             .chartXAxis {
-                AxisMarks(values: .automatic) { _ in
+                AxisMarks(values: .automatic) { value in
                     AxisGridLine()
-                    AxisValueLabel(format: .dateTime.month(.abbreviated).day())
+                    AxisValueLabel(
+                        format: .dateTime.month(.abbreviated).day(),
+                        anchor: Self.labelAnchor(for: value)
+                    )
                 }
             }
             .chartYAxis {
@@ -180,9 +183,12 @@ struct ChartsTabView: View {
             .chartYScale(domain: 0...5)
             .chartXScale(range: .plotDimension(padding: 16))
             .chartXAxis {
-                AxisMarks(values: .automatic) { _ in
+                AxisMarks(values: .automatic) { value in
                     AxisGridLine()
-                    AxisValueLabel(format: .dateTime.month(.abbreviated).day())
+                    AxisValueLabel(
+                        format: .dateTime.month(.abbreviated).day(),
+                        anchor: Self.labelAnchor(for: value)
+                    )
                 }
             }
             .chartYAxis {
@@ -198,6 +204,12 @@ struct ChartsTabView: View {
             }
             .frame(height: chartHeight)
         }
+    }
+
+    /// The last date label on an x axis is anchored at its top trailing corner, so it ends at
+    /// its grid line instead of being centered on it and truncated at the card's edge.
+    nonisolated private static func labelAnchor(for value: AxisValue) -> UnitPoint? {
+        value.index == value.count - 1 ? .topTrailing : nil
     }
 }
 

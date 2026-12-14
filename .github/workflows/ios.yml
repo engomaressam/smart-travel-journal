@@ -1,4 +1,4 @@
-name: iOS build, tests and submission ZIP
+name: iOS build and tests
 
 on:
   push:
@@ -15,7 +15,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build, test on an iPhone 16 simulator, package the project
+    name: Build and test on an iPhone 16 simulator
     runs-on: macos-26
     timeout-minutes: 50
     env:
@@ -83,30 +83,6 @@ jobs:
             -exportLanguage en 2>&1 | tail -n 15 || echo "export failed"
           find build/localizations -maxdepth 5 | head -n 40 || true
 
-      - name: Make the submission ZIP and check that it builds on its own
-        run: |
-          rm -rf build/zip && mkdir -p build/zip/SmartTravelJournal
-          cp -R SmartTravelJournal.xcodeproj SmartTravelJournal SmartTravelJournalTests SmartTravelJournalUITests \
-            build/zip/SmartTravelJournal/
-          if [ -d build/localizations/en.xcloc ]; then
-            mkdir -p build/zip/SmartTravelJournal/Localizations
-            cp -R build/localizations/en.xcloc build/zip/SmartTravelJournal/Localizations/
-          fi
-          find build/zip \( -name xcuserdata -o -name .DS_Store \) -prune -exec rm -rf {} +
-          (cd build/zip && zip -r -X -q ../SmartTravelJournal.zip SmartTravelJournal)
-          ls -la build/SmartTravelJournal.zip
-          unzip -l build/SmartTravelJournal.zip | tee build/zip-contents.txt | tail -n 5
-          rm -rf "$RUNNER_TEMP/verify" && mkdir -p "$RUNNER_TEMP/verify"
-          unzip -q build/SmartTravelJournal.zip -d "$RUNNER_TEMP/verify"
-          cd "$RUNNER_TEMP/verify/SmartTravelJournal"
-          xcodebuild -list -project SmartTravelJournal.xcodeproj
-          xcodebuild build-for-testing \
-            -project SmartTravelJournal.xcodeproj \
-            -scheme SmartTravelJournal \
-            -destination "id=$SIM_UDID" \
-            -derivedDataPath "$RUNNER_TEMP/verify-dd" \
-            2>&1 | tee "$GITHUB_WORKSPACE/build/zip-build.log" | grep -E "error:|warning:|\*\* (BUILD|TEST)"
-
       - name: Export the test report attachments
         if: always()
         run: |
@@ -137,16 +113,6 @@ jobs:
             build/attachments
             build/environment.txt
             build/xcodebuild.log
-            build/zip-build.log
-            build/zip-contents.txt
-          if-no-files-found: warn
-
-      - name: Upload the submission ZIP
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: submission-zip
-          path: build/SmartTravelJournal.zip
           if-no-files-found: warn
 
       - name: Upload the generated project and the localization export

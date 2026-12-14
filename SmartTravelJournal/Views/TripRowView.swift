@@ -1,6 +1,6 @@
 import SwiftUI
 
-/// One row of the trip list: cover image, title, dates and entry count.
+/// One row of the trip list: cover image, title, dates, length and entry count.
 struct TripRowView: View {
 
     let trip: Trip
@@ -25,7 +25,7 @@ struct TripRowView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
-                Text(trip.entryCountText)
+                Text("\(trip.dayCountText) · \(trip.entryCountText)")
                     .font(.caption2)
                     .foregroundStyle(.tint)
                     .contentTransition(.numericText())
