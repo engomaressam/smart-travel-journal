@@ -125,6 +125,8 @@ final class SmartTravelJournalUITests: XCTestCase {
         snap("12-trips-search")
         tripSearch.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 3))
         XCTAssertTrue(row(app, containing: "Lisbon by the Sea").waitForExistence(timeout: 5))
+        // End the search: the keyboard would otherwise hide the tab bar.
+        endSearch(app)
 
         // Swipe to delete a trip.
         let alps = row(app, containing: "Swiss Alps Hike")
@@ -177,6 +179,7 @@ final class SmartTravelJournalUITests: XCTestCase {
         entrySearch.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: 4))
         let rainy = row(app, containing: "Rainy last morning")
         XCTAssertTrue(rainy.waitForExistence(timeout: 5))
+        endSearch(app)
         scrollUntilHittable(app, rainy)
         rainy.swipeLeft()
         app.buttons["Delete"].tap()
@@ -236,6 +239,21 @@ final class SmartTravelJournalUITests: XCTestCase {
         if next.waitForExistence(timeout: 6) { return }
         rowElement.tap()
         XCTAssertTrue(next.waitForExistence(timeout: 10), "Tapping the row did not open the next screen")
+    }
+
+    /// Leaves search mode so the keyboard goes away and the tab bar shows again.
+    @MainActor
+    private func endSearch(_ app: XCUIApplication) {
+        let labels = ["Cancel", "Close", "xmark", "Dismiss"]
+        let button = app.buttons.matching(NSPredicate(format: "label IN %@ OR identifier IN %@", labels, labels)).firstMatch
+        if button.exists && button.isHittable {
+            button.tap()
+            settle(1)
+        }
+        if app.keyboards.count > 0 {
+            app.typeText("\n")
+            settle(1)
+        }
     }
 
     /// A short upward drag: scrolls a little and hides the keyboard.

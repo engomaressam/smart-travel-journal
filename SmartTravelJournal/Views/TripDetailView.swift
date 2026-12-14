@@ -102,7 +102,7 @@ struct TripDetailView: View {
             }
         }
         .navigationTitle(trip.title)
-        .navigationSubtitle("\(trip.dateRangeText) · \(trip.entries.count) entries")
+        .navigationSubtitle("\(trip.dateRangeText) · \(trip.entryCountText)")
         .searchable(
             text: $entrySearchText,
             placement: .navigationBarDrawer(displayMode: .always),

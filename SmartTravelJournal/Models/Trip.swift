@@ -38,6 +38,11 @@ final class Trip {
 
 extension Trip {
 
+    /// "1 entry", "4 entries"
+    var entryCountText: String {
+        entries.count == 1 ? String(localized: "1 entry") : String(localized: "\(entries.count) entries")
+    }
+
     /// "May 2, 2026 – May 7, 2026"
     var dateRangeText: String {
         let formatter = DateFormatter()

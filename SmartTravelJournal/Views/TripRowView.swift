@@ -25,7 +25,7 @@ struct TripRowView: View {
                     .font(.caption)
                     .foregroundStyle(.secondary)
 
-                Text("\(trip.entries.count) entries")
+                Text(trip.entryCountText)
                     .font(.caption2)
                     .foregroundStyle(.tint)
                     .contentTransition(.numericText())
