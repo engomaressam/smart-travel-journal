@@ -1,0 +1,718 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0000004FC44CB56B2D5B7F1D /* TripSummaryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 926DEB95E59198267F146BB5 /* TripSummaryViewModel.swift */; };
+		06E8CE740C735530647EE6A9 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 0E0AFB26B405F9568D0A5526 /* Assets.xcassets */; };
+		077371E556F5E1AF81CBDA46 /* SampleData.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F7F36DE671580CD0F087DF8 /* SampleData.swift */; };
+		10A4E5306013F6EF8B1C2BB5 /* MapSummaryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 706220DEDF61E303C8B5227E /* MapSummaryCard.swift */; };
+		19B68B7086C3B7F92C518644 /* AISummaryCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 295C9FD25B54BCD594699F9A /* AISummaryCard.swift */; };
+		1C299CC69A04A919BE19766F /* APIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = B4C6F5E3C9AC3A556D0D2321 /* APIError.swift */; };
+		27EEE6E21430DD76BE2B5CFB /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8F4D59DE0078B20C7D201512 /* ContentView.swift */; };
+		28A980E2CDA9F242B81F06DC /* TagChipView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C633DD144812EEBB4C0C05B8 /* TagChipView.swift */; };
+		2F8CD1F6849CEB0838989A74 /* Trip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B29B7D80FA74064DCF268EF /* Trip.swift */; };
+		3BC0A57723416833DDE8F053 /* SmartTagViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9E817C5B0D8382BC0AF521 /* SmartTagViewModel.swift */; };
+		43D86CB1A6BC2F59AE6EF43E /* StatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F362CED9160F7B3415A93F8 /* StatCard.swift */; };
+		4D0079D7CD2635B5318C8478 /* AIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5DB0B7F88726F8E3783D451 /* AIError.swift */; };
+		53124D28A96EC9665EA09880 /* WeatherResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75B1C851256D4D58454933C0 /* WeatherResponse.swift */; };
+		5DF38D27520A95603B2E85C6 /* MapExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1DB369199ECF8BBA5BE34B /* MapExtensions.swift */; };
+		5F34BE4CD9A8E45EF783D993 /* SmartTravelJournalTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F532F038F2D2499F0F74EA4 /* SmartTravelJournalTests.swift */; };
+		634379709C3A2B5640B31CF3 /* EntryRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45684ED8785135241CA8BAFA /* EntryRowView.swift */; };
+		727F9FF6300061A43491BF74 /* TravelImagePicker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0EA7C5EEDAF07FB47D4FA235 /* TravelImagePicker.swift */; };
+		7EA91D857365B75ED51DCCB5 /* MapTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F049E31E77AE1191AAEC2C6 /* MapTabView.swift */; };
+		84B17052ECF3FF53237F29F1 /* EntryAnnotationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3147252FEFAC85FF436B71EF /* EntryAnnotationView.swift */; };
+		8A6FD94A67D70B0146ED2471 /* JournalEntryViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = CE7E9B115D6081ED024A2482 /* JournalEntryViewModel.swift */; };
+		8AB6B03BB5E764EEC89883F4 /* JournalEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = BB5D06796D37413159659518 /* JournalEntry.swift */; };
+		90005495B01EB9772EB694B4 /* TripsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D07486CB5A38F5BD6C0B0487 /* TripsViewModel.swift */; };
+		941706425C0FBB71EC43AB33 /* SmartTagService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C5863D4B9316BFA9A811954 /* SmartTagService.swift */; };
+		9508A676245CFB35A60CDE9B /* Mood+Charts.swift in Sources */ = {isa = PBXBuildFile; fileRef = E9473B9CDF1E08A92CB00C5B /* Mood+Charts.swift */; };
+		9B71B6F328DEF0746A17ACE0 /* JournalEntryEditor.swift in Sources */ = {isa = PBXBuildFile; fileRef = 316DD16394A9FC5D08A6F1E3 /* JournalEntryEditor.swift */; };
+		A26194FB3EDF5AF4F443163C /* SmartTravelJournalUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 80518F09E863E43AB9198408 /* SmartTravelJournalUITests.swift */; };
+		A822135D5A6073DBC836DFCC /* EntryDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58CF3516188A1A4AEEF39FD8 /* EntryDetailView.swift */; };
+		AEC8DDC5222F83B92041F183 /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A367ACEA0E1FFA247DDF65C /* LocationManager.swift */; };
+		B6335871D5076F71C9931AA5 /* TripListView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ADF22D7D857F3B73031B9DAE /* TripListView.swift */; };
+		B688CBDD27C0D522BEAC4D3A /* TripRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06C4AA2780675A50EE0D1074 /* TripRowView.swift */; };
+		BA017EB2CFBDE824E3B12723 /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = F4D4F88EE332DE73D5D2BA0A /* Localizable.xcstrings */; };
+		C18867620AF55CF99DCCF368 /* TripDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57CCE09995E0574E8FD61FFB /* TripDetailView.swift */; };
+		C3920F8B0107EB831BC7F231 /* OpenMeteoResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0475AD98E703B17648576FA9 /* OpenMeteoResponse.swift */; };
+		D2AF4F2622810A75A5726C5A /* TripSummaryService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7E80AF6A179771D1EB5D16C /* TripSummaryService.swift */; };
+		D3B5365B8CDB155EBB67710F /* TripSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB1C34F9ADE6571DEC71AC1 /* TripSummary.swift */; };
+		D92DFEA9C466F1A1F2DCE822 /* SmartTravelJournalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A91DE993A38411D034F2D90 /* SmartTravelJournalApp.swift */; };
+		DAC73CA076A23AC65C7894D8 /* Mood.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45E82F49495B057C81FCBB9B /* Mood.swift */; };
+		EA38F6F45F450AE4055EFB01 /* ChartsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EAB4BEE7864B433B029C205 /* ChartsTabView.swift */; };
+		EAFF10938359E105898F4898 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6199D7C3B6F1100A389161A1 /* LocationService.swift */; };
+		F68C6A8162ED15534DDF71BD /* AddTripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5B32765F84C4ACC72887A88 /* AddTripView.swift */; };
+		FE5CA402E5783324191A171D /* SmartTags.swift in Sources */ = {isa = PBXBuildFile; fileRef = 081AA6486BBD1BA8FA41CF47 /* SmartTags.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		1DD4077DD34C144E241A9E61 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D6191197B086114F617A026C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 248C3F624B27912604EA0C09;
+			remoteInfo = SmartTravelJournal;
+		};
+		8D4B9C76D1C6D9A97E5F0361 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D6191197B086114F617A026C /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 248C3F624B27912604EA0C09;
+			remoteInfo = SmartTravelJournal;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		0475AD98E703B17648576FA9 /* OpenMeteoResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenMeteoResponse.swift; sourceTree = "<group>"; };
+		06C4AA2780675A50EE0D1074 /* TripRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripRowView.swift; sourceTree = "<group>"; };
+		081AA6486BBD1BA8FA41CF47 /* SmartTags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTags.swift; sourceTree = "<group>"; };
+		0E0AFB26B405F9568D0A5526 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
+		0EA7C5EEDAF07FB47D4FA235 /* TravelImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelImagePicker.swift; sourceTree = "<group>"; };
+		0F532F038F2D2499F0F74EA4 /* SmartTravelJournalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTravelJournalTests.swift; sourceTree = "<group>"; };
+		1BFC488BC771916723034EF1 /* SmartTravelJournalTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SmartTravelJournalTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		1F7F36DE671580CD0F087DF8 /* SampleData.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SampleData.swift; sourceTree = "<group>"; };
+		295C9FD25B54BCD594699F9A /* AISummaryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AISummaryCard.swift; sourceTree = "<group>"; };
+		3147252FEFAC85FF436B71EF /* EntryAnnotationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryAnnotationView.swift; sourceTree = "<group>"; };
+		316DD16394A9FC5D08A6F1E3 /* JournalEntryEditor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalEntryEditor.swift; sourceTree = "<group>"; };
+		3C5863D4B9316BFA9A811954 /* SmartTagService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTagService.swift; sourceTree = "<group>"; };
+		3C9E817C5B0D8382BC0AF521 /* SmartTagViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTagViewModel.swift; sourceTree = "<group>"; };
+		45684ED8785135241CA8BAFA /* EntryRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryRowView.swift; sourceTree = "<group>"; };
+		45E82F49495B057C81FCBB9B /* Mood.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Mood.swift; sourceTree = "<group>"; };
+		4EAB4BEE7864B433B029C205 /* ChartsTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChartsTabView.swift; sourceTree = "<group>"; };
+		4F049E31E77AE1191AAEC2C6 /* MapTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapTabView.swift; sourceTree = "<group>"; };
+		57CCE09995E0574E8FD61FFB /* TripDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripDetailView.swift; sourceTree = "<group>"; };
+		58CF3516188A1A4AEEF39FD8 /* EntryDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EntryDetailView.swift; sourceTree = "<group>"; };
+		59B7089523DD13243C3D96EC /* SmartTravelJournal.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = SmartTravelJournal.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		5DB1C34F9ADE6571DEC71AC1 /* TripSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripSummary.swift; sourceTree = "<group>"; };
+		6199D7C3B6F1100A389161A1 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		6B29B7D80FA74064DCF268EF /* Trip.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trip.swift; sourceTree = "<group>"; };
+		706220DEDF61E303C8B5227E /* MapSummaryCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapSummaryCard.swift; sourceTree = "<group>"; };
+		75B1C851256D4D58454933C0 /* WeatherResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WeatherResponse.swift; sourceTree = "<group>"; };
+		7A367ACEA0E1FFA247DDF65C /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		7F362CED9160F7B3415A93F8 /* StatCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StatCard.swift; sourceTree = "<group>"; };
+		80518F09E863E43AB9198408 /* SmartTravelJournalUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTravelJournalUITests.swift; sourceTree = "<group>"; };
+		8F4D59DE0078B20C7D201512 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		926DEB95E59198267F146BB5 /* TripSummaryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripSummaryViewModel.swift; sourceTree = "<group>"; };
+		9A91DE993A38411D034F2D90 /* SmartTravelJournalApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTravelJournalApp.swift; sourceTree = "<group>"; };
+		A5DB0B7F88726F8E3783D451 /* AIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIError.swift; sourceTree = "<group>"; };
+		ADF22D7D857F3B73031B9DAE /* TripListView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripListView.swift; sourceTree = "<group>"; };
+		AF1DB369199ECF8BBA5BE34B /* MapExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExtensions.swift; sourceTree = "<group>"; };
+		B4C6F5E3C9AC3A556D0D2321 /* APIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
+		BB5D06796D37413159659518 /* JournalEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalEntry.swift; sourceTree = "<group>"; };
+		C1632C6C9F8367C404CE6E6E /* SmartTravelJournalUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SmartTravelJournalUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C633DD144812EEBB4C0C05B8 /* TagChipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagChipView.swift; sourceTree = "<group>"; };
+		CE7E9B115D6081ED024A2482 /* JournalEntryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalEntryViewModel.swift; sourceTree = "<group>"; };
+		D07486CB5A38F5BD6C0B0487 /* TripsViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripsViewModel.swift; sourceTree = "<group>"; };
+		E9473B9CDF1E08A92CB00C5B /* Mood+Charts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Mood+Charts.swift"; sourceTree = "<group>"; };
+		F4D4F88EE332DE73D5D2BA0A /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		F5B32765F84C4ACC72887A88 /* AddTripView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddTripView.swift; sourceTree = "<group>"; };
+		F7E80AF6A179771D1EB5D16C /* TripSummaryService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripSummaryService.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXGroup section */
+		1E7167B1C3C749B99F23E74B = {
+			isa = PBXGroup;
+			children = (
+				8874D3DF24AB23AFD2F709B3 /* SmartTravelJournal */,
+				E56213F4E1574F3D97DF6542 /* SmartTravelJournalTests */,
+				99A9200E568DCFDD874AFA97 /* SmartTravelJournalUITests */,
+				D1FB6E693EB68B46864DA8C0 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		3D2F193CD08DEA645EAB843B /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				F5B32765F84C4ACC72887A88 /* AddTripView.swift */,
+				295C9FD25B54BCD594699F9A /* AISummaryCard.swift */,
+				4EAB4BEE7864B433B029C205 /* ChartsTabView.swift */,
+				3147252FEFAC85FF436B71EF /* EntryAnnotationView.swift */,
+				58CF3516188A1A4AEEF39FD8 /* EntryDetailView.swift */,
+				45684ED8785135241CA8BAFA /* EntryRowView.swift */,
+				316DD16394A9FC5D08A6F1E3 /* JournalEntryEditor.swift */,
+				706220DEDF61E303C8B5227E /* MapSummaryCard.swift */,
+				4F049E31E77AE1191AAEC2C6 /* MapTabView.swift */,
+				7F362CED9160F7B3415A93F8 /* StatCard.swift */,
+				C633DD144812EEBB4C0C05B8 /* TagChipView.swift */,
+				0EA7C5EEDAF07FB47D4FA235 /* TravelImagePicker.swift */,
+				57CCE09995E0574E8FD61FFB /* TripDetailView.swift */,
+				ADF22D7D857F3B73031B9DAE /* TripListView.swift */,
+				06C4AA2780675A50EE0D1074 /* TripRowView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		483C96B763935A79531B49F2 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				A5DB0B7F88726F8E3783D451 /* AIError.swift */,
+				B4C6F5E3C9AC3A556D0D2321 /* APIError.swift */,
+				7A367ACEA0E1FFA247DDF65C /* LocationManager.swift */,
+				6199D7C3B6F1100A389161A1 /* LocationService.swift */,
+				3C5863D4B9316BFA9A811954 /* SmartTagService.swift */,
+				F7E80AF6A179771D1EB5D16C /* TripSummaryService.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		5FCB9A92DCC3437FB7A7CA2E /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				F4D4F88EE332DE73D5D2BA0A /* Localizable.xcstrings */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		8874D3DF24AB23AFD2F709B3 /* SmartTravelJournal */ = {
+			isa = PBXGroup;
+			children = (
+				AC6731F8D2629603D2ABDFCE /* Models */,
+				5FCB9A92DCC3437FB7A7CA2E /* Resources */,
+				483C96B763935A79531B49F2 /* Services */,
+				F931449A579CDB97E1360175 /* ViewModels */,
+				3D2F193CD08DEA645EAB843B /* Views */,
+				0E0AFB26B405F9568D0A5526 /* Assets.xcassets */,
+				8F4D59DE0078B20C7D201512 /* ContentView.swift */,
+				9A91DE993A38411D034F2D90 /* SmartTravelJournalApp.swift */,
+			);
+			path = SmartTravelJournal;
+			sourceTree = "<group>";
+		};
+		99A9200E568DCFDD874AFA97 /* SmartTravelJournalUITests */ = {
+			isa = PBXGroup;
+			children = (
+				80518F09E863E43AB9198408 /* SmartTravelJournalUITests.swift */,
+			);
+			path = SmartTravelJournalUITests;
+			sourceTree = "<group>";
+		};
+		AC6731F8D2629603D2ABDFCE /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				BB5D06796D37413159659518 /* JournalEntry.swift */,
+				AF1DB369199ECF8BBA5BE34B /* MapExtensions.swift */,
+				45E82F49495B057C81FCBB9B /* Mood.swift */,
+				E9473B9CDF1E08A92CB00C5B /* Mood+Charts.swift */,
+				0475AD98E703B17648576FA9 /* OpenMeteoResponse.swift */,
+				1F7F36DE671580CD0F087DF8 /* SampleData.swift */,
+				081AA6486BBD1BA8FA41CF47 /* SmartTags.swift */,
+				6B29B7D80FA74064DCF268EF /* Trip.swift */,
+				5DB1C34F9ADE6571DEC71AC1 /* TripSummary.swift */,
+				75B1C851256D4D58454933C0 /* WeatherResponse.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		D1FB6E693EB68B46864DA8C0 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				59B7089523DD13243C3D96EC /* SmartTravelJournal.app */,
+				1BFC488BC771916723034EF1 /* SmartTravelJournalTests.xctest */,
+				C1632C6C9F8367C404CE6E6E /* SmartTravelJournalUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		E56213F4E1574F3D97DF6542 /* SmartTravelJournalTests */ = {
+			isa = PBXGroup;
+			children = (
+				0F532F038F2D2499F0F74EA4 /* SmartTravelJournalTests.swift */,
+			);
+			path = SmartTravelJournalTests;
+			sourceTree = "<group>";
+		};
+		F931449A579CDB97E1360175 /* ViewModels */ = {
+			isa = PBXGroup;
+			children = (
+				CE7E9B115D6081ED024A2482 /* JournalEntryViewModel.swift */,
+				3C9E817C5B0D8382BC0AF521 /* SmartTagViewModel.swift */,
+				926DEB95E59198267F146BB5 /* TripSummaryViewModel.swift */,
+				D07486CB5A38F5BD6C0B0487 /* TripsViewModel.swift */,
+			);
+			path = ViewModels;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		248C3F624B27912604EA0C09 /* SmartTravelJournal */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = C555A4303F50517AB725455B /* Build configuration list for PBXNativeTarget "SmartTravelJournal" */;
+			buildPhases = (
+				A729701E3A89D36B4BD57193 /* Sources */,
+				E0F91D890EC9A5E8AB103CB9 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SmartTravelJournal;
+			packageProductDependencies = (
+			);
+			productName = SmartTravelJournal;
+			productReference = 59B7089523DD13243C3D96EC /* SmartTravelJournal.app */;
+			productType = "com.apple.product-type.application";
+		};
+		652F81B05A8FD51F78BD0CE8 /* SmartTravelJournalTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E9838AA5215993D5F9F4209A /* Build configuration list for PBXNativeTarget "SmartTravelJournalTests" */;
+			buildPhases = (
+				70A3771D5CE73EA0408BEDFD /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				A5BC874F9F557B78C526ADA2 /* PBXTargetDependency */,
+			);
+			name = SmartTravelJournalTests;
+			packageProductDependencies = (
+			);
+			productName = SmartTravelJournalTests;
+			productReference = 1BFC488BC771916723034EF1 /* SmartTravelJournalTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		68CF7ECEF8249CB0706C9FD5 /* SmartTravelJournalUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 19235550166E0DEC99E21FF1 /* Build configuration list for PBXNativeTarget "SmartTravelJournalUITests" */;
+			buildPhases = (
+				EB7EE92CA38C5A00D041D841 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				36FDAE4E509445FF049C9FCF /* PBXTargetDependency */,
+			);
+			name = SmartTravelJournalUITests;
+			packageProductDependencies = (
+			);
+			productName = SmartTravelJournalUITests;
+			productReference = C1632C6C9F8367C404CE6E6E /* SmartTravelJournalUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D6191197B086114F617A026C /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					68CF7ECEF8249CB0706C9FD5 = {
+						TestTargetID = 248C3F624B27912604EA0C09;
+					};
+				};
+			};
+			buildConfigurationList = 587C9F9AA70A73CD27DD40B3 /* Build configuration list for PBXProject "SmartTravelJournal" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 1E7167B1C3C749B99F23E74B;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = D1FB6E693EB68B46864DA8C0 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				248C3F624B27912604EA0C09 /* SmartTravelJournal */,
+				652F81B05A8FD51F78BD0CE8 /* SmartTravelJournalTests */,
+				68CF7ECEF8249CB0706C9FD5 /* SmartTravelJournalUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		E0F91D890EC9A5E8AB103CB9 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				06E8CE740C735530647EE6A9 /* Assets.xcassets in Resources */,
+				BA017EB2CFBDE824E3B12723 /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		70A3771D5CE73EA0408BEDFD /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5F34BE4CD9A8E45EF783D993 /* SmartTravelJournalTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		A729701E3A89D36B4BD57193 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4D0079D7CD2635B5318C8478 /* AIError.swift in Sources */,
+				19B68B7086C3B7F92C518644 /* AISummaryCard.swift in Sources */,
+				1C299CC69A04A919BE19766F /* APIError.swift in Sources */,
+				F68C6A8162ED15534DDF71BD /* AddTripView.swift in Sources */,
+				EA38F6F45F450AE4055EFB01 /* ChartsTabView.swift in Sources */,
+				27EEE6E21430DD76BE2B5CFB /* ContentView.swift in Sources */,
+				84B17052ECF3FF53237F29F1 /* EntryAnnotationView.swift in Sources */,
+				A822135D5A6073DBC836DFCC /* EntryDetailView.swift in Sources */,
+				634379709C3A2B5640B31CF3 /* EntryRowView.swift in Sources */,
+				8AB6B03BB5E764EEC89883F4 /* JournalEntry.swift in Sources */,
+				9B71B6F328DEF0746A17ACE0 /* JournalEntryEditor.swift in Sources */,
+				8A6FD94A67D70B0146ED2471 /* JournalEntryViewModel.swift in Sources */,
+				AEC8DDC5222F83B92041F183 /* LocationManager.swift in Sources */,
+				EAFF10938359E105898F4898 /* LocationService.swift in Sources */,
+				5DF38D27520A95603B2E85C6 /* MapExtensions.swift in Sources */,
+				10A4E5306013F6EF8B1C2BB5 /* MapSummaryCard.swift in Sources */,
+				7EA91D857365B75ED51DCCB5 /* MapTabView.swift in Sources */,
+				9508A676245CFB35A60CDE9B /* Mood+Charts.swift in Sources */,
+				DAC73CA076A23AC65C7894D8 /* Mood.swift in Sources */,
+				C3920F8B0107EB831BC7F231 /* OpenMeteoResponse.swift in Sources */,
+				077371E556F5E1AF81CBDA46 /* SampleData.swift in Sources */,
+				941706425C0FBB71EC43AB33 /* SmartTagService.swift in Sources */,
+				3BC0A57723416833DDE8F053 /* SmartTagViewModel.swift in Sources */,
+				FE5CA402E5783324191A171D /* SmartTags.swift in Sources */,
+				D92DFEA9C466F1A1F2DCE822 /* SmartTravelJournalApp.swift in Sources */,
+				43D86CB1A6BC2F59AE6EF43E /* StatCard.swift in Sources */,
+				28A980E2CDA9F242B81F06DC /* TagChipView.swift in Sources */,
+				727F9FF6300061A43491BF74 /* TravelImagePicker.swift in Sources */,
+				2F8CD1F6849CEB0838989A74 /* Trip.swift in Sources */,
+				C18867620AF55CF99DCCF368 /* TripDetailView.swift in Sources */,
+				B6335871D5076F71C9931AA5 /* TripListView.swift in Sources */,
+				B688CBDD27C0D522BEAC4D3A /* TripRowView.swift in Sources */,
+				D3B5365B8CDB155EBB67710F /* TripSummary.swift in Sources */,
+				D2AF4F2622810A75A5726C5A /* TripSummaryService.swift in Sources */,
+				0000004FC44CB56B2D5B7F1D /* TripSummaryViewModel.swift in Sources */,
+				90005495B01EB9772EB694B4 /* TripsViewModel.swift in Sources */,
+				53124D28A96EC9665EA09880 /* WeatherResponse.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		EB7EE92CA38C5A00D041D841 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A26194FB3EDF5AF4F443163C /* SmartTravelJournalUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		36FDAE4E509445FF049C9FCF /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 248C3F624B27912604EA0C09 /* SmartTravelJournal */;
+			targetProxy = 1DD4077DD34C144E241A9E61 /* PBXContainerItemProxy */;
+		};
+		A5BC874F9F557B78C526ADA2 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 248C3F624B27912604EA0C09 /* SmartTravelJournal */;
+			targetProxy = 8D4B9C76D1C6D9A97E5F0361 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		12105047B96607FC879B0484 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		1AC7D4053D75900A73A23A53 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.engomaressam.SmartTravelJournalUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SmartTravelJournal;
+			};
+			name = Debug;
+		};
+		6547F7F28F033B83E9B638CC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Travel Journal";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Smart Travel Journal uses your location to tag journal entries with where you were.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.engomaressam.SmartTravelJournal;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		67D8A4EF1E7BEB51D642D869 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "Travel Journal";
+				INFOPLIST_KEY_NSLocationWhenInUseUsageDescription = "Smart Travel Journal uses your location to tag journal entries with where you were.";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.engomaressam.SmartTravelJournal;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		81A31DEFB0A31CD16A2E46D2 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.engomaressam.SmartTravelJournalUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = SmartTravelJournal;
+			};
+			name = Release;
+		};
+		A7A7ECFEF2B01DC940B1E193 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.engomaressam.SmartTravelJournalTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SmartTravelJournal.app/SmartTravelJournal";
+			};
+			name = Release;
+		};
+		E12F9367C20B632D5A229E51 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 26.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_DEFAULT_ACTOR_ISOLATION = MainActor;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		F8EB3E63244819D3DDEA09FC /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = io.github.engomaressam.SmartTravelJournalTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/SmartTravelJournal.app/SmartTravelJournal";
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		19235550166E0DEC99E21FF1 /* Build configuration list for PBXNativeTarget "SmartTravelJournalUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				1AC7D4053D75900A73A23A53 /* Debug */,
+				81A31DEFB0A31CD16A2E46D2 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		587C9F9AA70A73CD27DD40B3 /* Build configuration list for PBXProject "SmartTravelJournal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				12105047B96607FC879B0484 /* Debug */,
+				E12F9367C20B632D5A229E51 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		C555A4303F50517AB725455B /* Build configuration list for PBXNativeTarget "SmartTravelJournal" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				6547F7F28F033B83E9B638CC /* Debug */,
+				67D8A4EF1E7BEB51D642D869 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E9838AA5215993D5F9F4209A /* Build configuration list for PBXNativeTarget "SmartTravelJournalTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F8EB3E63244819D3DDEA09FC /* Debug */,
+				A7A7ECFEF2B01DC940B1E193 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = D6191197B086114F617A026C /* Project object */;
+}
