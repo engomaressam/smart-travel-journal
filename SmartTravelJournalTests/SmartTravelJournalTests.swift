@@ -263,8 +263,9 @@ struct WeatherTests {
         let weather = try await LocationService().fetchWeather(
             for: CLLocationCoordinate2D(latitude: 37.7749, longitude: -122.4194)
         )
-        #expect(!weather.name.isEmpty)
+        let condition = weather.weather.first?.description ?? ""
+        #expect(weather.name.isEmpty == false)
         #expect((-40.0...50.0).contains(weather.main.temp))
-        #expect(!(weather.weather.first?.description ?? "").isEmpty)
+        #expect(condition.isEmpty == false)
     }
 }

@@ -103,7 +103,11 @@ struct TripDetailView: View {
         }
         .navigationTitle(trip.title)
         .navigationSubtitle("\(trip.dateRangeText) · \(trip.entries.count) entries")
-        .searchable(text: $entrySearchText, prompt: "Search entries")
+        .searchable(
+            text: $entrySearchText,
+            placement: .navigationBarDrawer(displayMode: .always),
+            prompt: "Search entries"
+        )
         .toolbar {
             ToolbarItem(placement: .topBarTrailing) {
                 Button("Edit") {

@@ -51,8 +51,7 @@ final class SmartTravelJournalUITests: XCTestCase {
         snap("05-trips-with-new-trip")
 
         // Trip detail, still empty.
-        tripRow.tap()
-        XCTAssertTrue(element(app, containing: "Add journal entries to generate").waitForExistence(timeout: 10))
+        open(tripRow, until: element(app, containing: "Add journal entries to generate"))
         settle()
         snap("06-trip-detail-empty")
 
@@ -97,12 +96,13 @@ final class SmartTravelJournalUITests: XCTestCase {
         snap("09-trip-detail-with-entry")
 
         // Entry detail, then edit its mood.
-        entryRow.tap()
-        XCTAssertTrue(app.staticTexts[newEntry].waitForExistence(timeout: 10))
+        let editEntry = toolbarButton(app, labels: ["Edit Entry"], wait: 0)
+        open(entryRow, until: editEntry)
+        XCTAssertTrue(app.staticTexts[newEntry].exists)
         XCTAssertTrue(element(app, containing: "Excited").exists)
         settle(2)
         snap("10-entry-detail")
-        app.buttons["Edit Entry"].tap()
+        editEntry.tap()
         let happy = app.buttons["Happy"]
         XCTAssertTrue(happy.waitForExistence(timeout: 10))
         scrollUntilHittable(app, happy)
@@ -162,8 +162,7 @@ final class SmartTravelJournalUITests: XCTestCase {
         app.tabBars.buttons["Trips"].tap()
         let lisbon = row(app, containing: "Lisbon by the Sea")
         scrollUntilHittable(app, lisbon)
-        lisbon.tap()
-        XCTAssertTrue(row(app, containing: "Fado in Alfama").waitForExistence(timeout: 10))
+        open(lisbon, until: row(app, containing: "Fado in Alfama"))
         let entrySearch = app.searchFields["Search entries"]
         if !entrySearch.waitForExistence(timeout: 3) {
             app.swipeDown()
@@ -185,7 +184,7 @@ final class SmartTravelJournalUITests: XCTestCase {
         settle()
         snap("20-trip-after-entry-delete")
 
-        app.buttons["Edit Trip"].tap()
+        toolbarButton(app, labels: ["Edit Trip", "Edit"]).tap()
         let forest = app.buttons["Forest image"]
         XCTAssertTrue(forest.waitForExistence(timeout: 10))
         forest.tap()
@@ -216,6 +215,27 @@ final class SmartTravelJournalUITests: XCTestCase {
             XCUIElement.ElementType.button.rawValue, XCUIElement.ElementType.cell.rawValue, text
         )
         return app.descendants(matching: .any).matching(predicate).firstMatch
+    }
+
+    /// A navigation bar button by any of its possible labels. On iOS 26 a plain text toolbar
+    /// button keeps its title ("Edit") as its accessibility label.
+    @MainActor
+    private func toolbarButton(_ app: XCUIApplication, labels: [String], wait: TimeInterval = 10) -> XCUIElement {
+        let predicate = NSPredicate(format: "label IN %@ OR identifier IN %@", labels, labels)
+        let button = app.navigationBars.buttons.matching(predicate).firstMatch
+        if wait == 0 || button.waitForExistence(timeout: wait) { return button }
+        return app.buttons.matching(predicate).firstMatch
+    }
+
+    /// Taps a list row near its top left (the title, away from the tag strip) and waits for
+    /// `next` to appear; taps once more in the middle if the first tap did not navigate.
+    @MainActor
+    private func open(_ rowElement: XCUIElement, until next: XCUIElement) {
+        XCTAssertTrue(rowElement.waitForExistence(timeout: 10))
+        rowElement.coordinate(withNormalizedOffset: CGVector(dx: 0.35, dy: 0.2)).tap()
+        if next.waitForExistence(timeout: 6) { return }
+        rowElement.tap()
+        XCTAssertTrue(next.waitForExistence(timeout: 10), "Tapping the row did not open the next screen")
     }
 
     /// A short upward drag: scrolls a little and hides the keyboard.
