@@ -1,0 +1,72 @@
+# XcodeGen spec for SmartTravelJournal. `xcodegen generate` writes SmartTravelJournal.xcodeproj from it.
+# The build settings follow Xcode 26's SwiftUI app template (main-actor default isolation,
+# approachable concurrency, string catalogs).
+name: SmartTravelJournal
+options:
+  bundleIdPrefix: io.github.engomaressam
+  deploymentTarget:
+    iOS: "26.0"
+  createIntermediateGroups: true
+  groupSortPosition: top
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    SWIFT_APPROACHABLE_CONCURRENCY: "YES"
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: "YES"
+    LOCALIZATION_PREFERS_STRING_CATALOGS: "YES"
+    SWIFT_EMIT_LOC_STRINGS: "YES"
+    STRING_CATALOG_GENERATE_SYMBOLS: "YES"
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  SmartTravelJournal:
+    type: application
+    platform: iOS
+    sources:
+      - SmartTravelJournal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.engomaressam.SmartTravelJournal
+        GENERATE_INFOPLIST_FILE: "YES"
+        INFOPLIST_KEY_CFBundleDisplayName: "Travel Journal"
+        INFOPLIST_KEY_NSLocationWhenInUseUsageDescription: "Smart Travel Journal uses your location to tag journal entries with where you were."
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: "YES"
+        INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents: "YES"
+        INFOPLIST_KEY_UILaunchScreen_Generation: "YES"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+        ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS: "YES"
+        ENABLE_PREVIEWS: "YES"
+        TARGETED_DEVICE_FAMILY: "1,2"
+    scheme:
+      testTargets:
+        - SmartTravelJournalTests
+        - SmartTravelJournalUITests
+  SmartTravelJournalTests:
+    type: bundle.unit-test
+    platform: iOS
+    sources:
+      - SmartTravelJournalTests
+    dependencies:
+      - target: SmartTravelJournal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.engomaressam.SmartTravelJournalTests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/SmartTravelJournal.app/SmartTravelJournal"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+  SmartTravelJournalUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources:
+      - SmartTravelJournalUITests
+    dependencies:
+      - target: SmartTravelJournal
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: io.github.engomaressam.SmartTravelJournalUITests
+        GENERATE_INFOPLIST_FILE: "YES"
+        TEST_TARGET_NAME: SmartTravelJournal

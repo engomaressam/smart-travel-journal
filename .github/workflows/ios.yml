@@ -1,0 +1,160 @@
+name: iOS build, tests and submission ZIP
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ios-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Build, test on an iPhone 16 simulator, package the project
+    runs-on: macos-26
+    timeout-minutes: 50
+    env:
+      HOMEBREW_NO_AUTO_UPDATE: "1"
+      BUNDLE_ID: io.github.engomaressam.SmartTravelJournal
+    defaults:
+      run:
+        shell: bash   # bash -eo pipefail, so a failing xcodebuild fails the step
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Use Xcode 26
+        run: |
+          for x in /Applications/Xcode_26.6.app /Applications/Xcode_26.5.app /Applications/Xcode_26.4.1.app; do
+            if [ -d "$x" ]; then sudo xcode-select -s "$x"; break; fi
+          done
+          xcodebuild -version
+
+      - name: Generate the Xcode project from project.yml
+        run: |
+          brew install xcodegen
+          xcodegen generate
+          if [ -z "$(git status --porcelain -- SmartTravelJournal.xcodeproj)" ]; then
+            echo "The regenerated project matches the committed SmartTravelJournal.xcodeproj."
+          else
+            echo "::warning::The regenerated project differs from the committed one (or none is committed yet):"
+            git status --porcelain -- SmartTravelJournal.xcodeproj | head -n 20
+          fi
+
+      - name: Pick the simulator
+        run: python3 .github/scripts/pick_simulator.py | tee -a "$GITHUB_ENV"
+
+      - name: Boot it with a clean status bar, in San Francisco
+        run: |
+          xcrun simctl boot "$SIM_UDID" || true
+          xcrun simctl bootstatus "$SIM_UDID" -b
+          xcrun simctl status_bar "$SIM_UDID" override --time "9:41" \
+            --dataNetwork wifi --wifiMode active --wifiBars 3 \
+            --cellularMode active --cellularBars 4 \
+            --batteryState charged --batteryLevel 100
+          xcrun simctl location "$SIM_UDID" set 37.7749,-122.4194 || echo "simctl location set failed"
+          xcrun simctl privacy "$SIM_UDID" grant location "$BUNDLE_ID" || echo "privacy grant not applied; the UI test answers the prompt"
+
+      - name: Build and run the unit and UI tests
+        env:
+          TEST_RUNNER_SCREENSHOT_DIR: ${{ github.workspace }}/screenshots
+        run: |
+          mkdir -p screenshots build
+          status=0
+          xcodebuild test \
+            -project SmartTravelJournal.xcodeproj \
+            -scheme SmartTravelJournal \
+            -destination "id=$SIM_UDID" \
+            -resultBundlePath build/SmartTravelJournal.xcresult \
+            2>&1 | tee build/xcodebuild.log \
+            | grep -E "error:|warning:|Test Case|Test run|Suite .*(passed|failed)|Test .*(passed|failed)|recorded an issue|Executed|\*\* (BUILD|TEST)" || status=$?
+          exit $status
+
+      - name: Export localizations (Product > Export Localizations)
+        if: always()
+        run: |
+          xcodebuild -exportLocalizations \
+            -project SmartTravelJournal.xcodeproj \
+            -localizationPath build/localizations \
+            -exportLanguage en 2>&1 | tail -n 15 || echo "export failed"
+          find build/localizations -maxdepth 5 | head -n 40 || true
+
+      - name: Make the submission ZIP and check that it builds on its own
+        run: |
+          rm -rf build/zip && mkdir -p build/zip/SmartTravelJournal
+          cp -R SmartTravelJournal.xcodeproj SmartTravelJournal SmartTravelJournalTests SmartTravelJournalUITests \
+            build/zip/SmartTravelJournal/
+          if [ -d build/localizations/en.xcloc ]; then
+            mkdir -p build/zip/SmartTravelJournal/Localizations
+            cp -R build/localizations/en.xcloc build/zip/SmartTravelJournal/Localizations/
+          fi
+          find build/zip \( -name xcuserdata -o -name .DS_Store \) -prune -exec rm -rf {} +
+          (cd build/zip && zip -r -X -q ../SmartTravelJournal.zip SmartTravelJournal)
+          ls -la build/SmartTravelJournal.zip
+          unzip -l build/SmartTravelJournal.zip | tee build/zip-contents.txt | tail -n 5
+          rm -rf "$RUNNER_TEMP/verify" && mkdir -p "$RUNNER_TEMP/verify"
+          unzip -q build/SmartTravelJournal.zip -d "$RUNNER_TEMP/verify"
+          cd "$RUNNER_TEMP/verify/SmartTravelJournal"
+          xcodebuild -list -project SmartTravelJournal.xcodeproj
+          xcodebuild build-for-testing \
+            -project SmartTravelJournal.xcodeproj \
+            -scheme SmartTravelJournal \
+            -destination "id=$SIM_UDID" \
+            -derivedDataPath "$RUNNER_TEMP/verify-dd" \
+            2>&1 | tee "$GITHUB_WORKSPACE/build/zip-build.log" | grep -E "error:|warning:|\*\* (BUILD|TEST)"
+
+      - name: Export the test report attachments
+        if: always()
+        run: |
+          mkdir -p build/attachments
+          xcrun xcresulttool export attachments --path build/SmartTravelJournal.xcresult --output-path build/attachments \
+            || echo "xcresulttool export attachments failed"
+          ls -la screenshots build/attachments || true
+
+      - name: Record the build environment
+        if: always()
+        run: |
+          {
+            echo "macOS $(sw_vers -productVersion) ($(sw_vers -buildVersion))"
+            xcodebuild -version
+            echo "Simulator: $SIM_NAME, $SIM_OS ($SIM_UDID)"
+            echo "XcodeGen $(xcodegen --version 2>/dev/null)"
+            echo "Commit: $GITHUB_SHA"
+            echo "Run: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          } | tee build/environment.txt
+
+      - name: Upload screenshots and logs
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: screenshots
+          path: |
+            screenshots/*.png
+            build/attachments
+            build/environment.txt
+            build/xcodebuild.log
+            build/zip-build.log
+            build/zip-contents.txt
+          if-no-files-found: warn
+
+      - name: Upload the submission ZIP
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: submission-zip
+          path: build/SmartTravelJournal.zip
+          if-no-files-found: warn
+
+      - name: Upload the generated project and the localization export
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: xcodeproj-and-localizations
+          path: |
+            SmartTravelJournal.xcodeproj
+            build/localizations
+          if-no-files-found: warn
