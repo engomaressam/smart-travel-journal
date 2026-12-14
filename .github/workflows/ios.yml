@@ -3,7 +3,13 @@ name: iOS build and tests
 on:
   push:
     branches: [main]
+    paths-ignore:   # a change to the README or its screenshots needs no macOS run
+      - "**.md"
+      - "docs/**"
   pull_request:
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
   workflow_dispatch:
 
 permissions:
