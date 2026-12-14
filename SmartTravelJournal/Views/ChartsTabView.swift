@@ -137,12 +137,11 @@ struct ChartsTabView: View {
                 }
             }
             .chartXAxis {
-                AxisMarks(values: .automatic) { value in
+                // Automatic labels are short ("Apr", "Jun", or day numbers for a short span).
+                // Each starts at its grid line, so the end padding leaves room for the last one.
+                AxisMarks(values: .automatic) { _ in
                     AxisGridLine()
-                    AxisValueLabel(
-                        format: .dateTime.month(.abbreviated).day(),
-                        anchor: Self.labelAnchor(for: value)
-                    )
+                    AxisValueLabel()
                 }
             }
             .chartYAxis {
@@ -151,7 +150,7 @@ struct ChartsTabView: View {
                     AxisValueLabel()
                 }
             }
-            .chartXScale(range: .plotDimension(padding: 16))
+            .chartXScale(range: .plotDimension(startPadding: 16, endPadding: 28))
             .frame(height: chartHeight)
         }
     }
@@ -181,14 +180,13 @@ struct ChartsTabView: View {
                 }
             }
             .chartYScale(domain: 0...5)
-            .chartXScale(range: .plotDimension(padding: 16))
+            .chartXScale(range: .plotDimension(startPadding: 16, endPadding: 28))
             .chartXAxis {
-                AxisMarks(values: .automatic) { value in
+                // Automatic labels are short ("Apr", "Jun", or day numbers for a short span).
+                // Each starts at its grid line, so the end padding leaves room for the last one.
+                AxisMarks(values: .automatic) { _ in
                     AxisGridLine()
-                    AxisValueLabel(
-                        format: .dateTime.month(.abbreviated).day(),
-                        anchor: Self.labelAnchor(for: value)
-                    )
+                    AxisValueLabel()
                 }
             }
             .chartYAxis {
@@ -204,12 +202,6 @@ struct ChartsTabView: View {
             }
             .frame(height: chartHeight)
         }
-    }
-
-    /// The last date label on an x axis is anchored at its top trailing corner, so it ends at
-    /// its grid line instead of being centered on it and truncated at the card's edge.
-    nonisolated private static func labelAnchor(for value: AxisValue) -> UnitPoint? {
-        value.index == value.count - 1 ? .topTrailing : nil
     }
 }
 

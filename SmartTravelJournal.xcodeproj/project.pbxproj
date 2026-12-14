@@ -18,6 +18,7 @@
 		2F8CD1F6849CEB0838989A74 /* Trip.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B29B7D80FA74064DCF268EF /* Trip.swift */; };
 		3BC0A57723416833DDE8F053 /* SmartTagViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3C9E817C5B0D8382BC0AF521 /* SmartTagViewModel.swift */; };
 		43D86CB1A6BC2F59AE6EF43E /* StatCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F362CED9160F7B3415A93F8 /* StatCard.swift */; };
+		48CB011711E428659CB99787 /* TripDigest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0C5C1325AC40AC7E09E0BED7 /* TripDigest.swift */; };
 		4D0079D7CD2635B5318C8478 /* AIError.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5DB0B7F88726F8E3783D451 /* AIError.swift */; };
 		53124D28A96EC9665EA09880 /* WeatherResponse.swift in Sources */ = {isa = PBXBuildFile; fileRef = 75B1C851256D4D58454933C0 /* WeatherResponse.swift */; };
 		5DF38D27520A95603B2E85C6 /* MapExtensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF1DB369199ECF8BBA5BE34B /* MapExtensions.swift */; };
@@ -44,6 +45,7 @@
 		D3B5365B8CDB155EBB67710F /* TripSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DB1C34F9ADE6571DEC71AC1 /* TripSummary.swift */; };
 		D92DFEA9C466F1A1F2DCE822 /* SmartTravelJournalApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9A91DE993A38411D034F2D90 /* SmartTravelJournalApp.swift */; };
 		DAC73CA076A23AC65C7894D8 /* Mood.swift in Sources */ = {isa = PBXBuildFile; fileRef = 45E82F49495B057C81FCBB9B /* Mood.swift */; };
+		E283C9DEC93C76581144E45C /* Trip+Journal.swift in Sources */ = {isa = PBXBuildFile; fileRef = BBA102F75B983E19D70218C2 /* Trip+Journal.swift */; };
 		EA38F6F45F450AE4055EFB01 /* ChartsTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EAB4BEE7864B433B029C205 /* ChartsTabView.swift */; };
 		EAFF10938359E105898F4898 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6199D7C3B6F1100A389161A1 /* LocationService.swift */; };
 		F68C6A8162ED15534DDF71BD /* AddTripView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5B32765F84C4ACC72887A88 /* AddTripView.swift */; };
@@ -71,6 +73,7 @@
 		0475AD98E703B17648576FA9 /* OpenMeteoResponse.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenMeteoResponse.swift; sourceTree = "<group>"; };
 		06C4AA2780675A50EE0D1074 /* TripRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripRowView.swift; sourceTree = "<group>"; };
 		081AA6486BBD1BA8FA41CF47 /* SmartTags.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTags.swift; sourceTree = "<group>"; };
+		0C5C1325AC40AC7E09E0BED7 /* TripDigest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TripDigest.swift; sourceTree = "<group>"; };
 		0E0AFB26B405F9568D0A5526 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		0EA7C5EEDAF07FB47D4FA235 /* TravelImagePicker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TravelImagePicker.swift; sourceTree = "<group>"; };
 		0F532F038F2D2499F0F74EA4 /* SmartTravelJournalTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmartTravelJournalTests.swift; sourceTree = "<group>"; };
@@ -104,6 +107,7 @@
 		AF1DB369199ECF8BBA5BE34B /* MapExtensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapExtensions.swift; sourceTree = "<group>"; };
 		B4C6F5E3C9AC3A556D0D2321 /* APIError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = APIError.swift; sourceTree = "<group>"; };
 		BB5D06796D37413159659518 /* JournalEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalEntry.swift; sourceTree = "<group>"; };
+		BBA102F75B983E19D70218C2 /* Trip+Journal.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Trip+Journal.swift"; sourceTree = "<group>"; };
 		C1632C6C9F8367C404CE6E6E /* SmartTravelJournalUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = SmartTravelJournalUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		C633DD144812EEBB4C0C05B8 /* TagChipView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TagChipView.swift; sourceTree = "<group>"; };
 		CE7E9B115D6081ED024A2482 /* JournalEntryViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JournalEntryViewModel.swift; sourceTree = "<group>"; };
@@ -202,6 +206,8 @@
 				1F7F36DE671580CD0F087DF8 /* SampleData.swift */,
 				081AA6486BBD1BA8FA41CF47 /* SmartTags.swift */,
 				6B29B7D80FA74064DCF268EF /* Trip.swift */,
+				BBA102F75B983E19D70218C2 /* Trip+Journal.swift */,
+				0C5C1325AC40AC7E09E0BED7 /* TripDigest.swift */,
 				5DB1C34F9ADE6571DEC71AC1 /* TripSummary.swift */,
 				75B1C851256D4D58454933C0 /* WeatherResponse.swift */,
 			);
@@ -382,8 +388,10 @@
 				43D86CB1A6BC2F59AE6EF43E /* StatCard.swift in Sources */,
 				28A980E2CDA9F242B81F06DC /* TagChipView.swift in Sources */,
 				727F9FF6300061A43491BF74 /* TravelImagePicker.swift in Sources */,
+				E283C9DEC93C76581144E45C /* Trip+Journal.swift in Sources */,
 				2F8CD1F6849CEB0838989A74 /* Trip.swift in Sources */,
 				C18867620AF55CF99DCCF368 /* TripDetailView.swift in Sources */,
+				48CB011711E428659CB99787 /* TripDigest.swift in Sources */,
 				B6335871D5076F71C9931AA5 /* TripListView.swift in Sources */,
 				B688CBDD27C0D522BEAC4D3A /* TripRowView.swift in Sources */,
 				D3B5365B8CDB155EBB67710F /* TripSummary.swift in Sources */,
